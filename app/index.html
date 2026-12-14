@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Negócio Organizado — App-guia | Ascensão Empreendedora</title>
+<meta name="description" content="App-guia para prestadores que vendem pelo WhatsApp: CRM de clientes, funil de orçamentos e pedidos, agenda, financeiro, estoque, calculadora de preço, mensagens prontas, relatórios e backup.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">Kit <strong>Negócio Organizado</strong></div>
+  <p class="tagline" id="tagline">Clientes, pedidos e dinheiro sob controle — sem sair do WhatsApp.</p>
+  <nav class="menu" aria-label="Seções do app">
+    <button type="button" class="menu-btn ativo" data-aba="hoje">Hoje</button>
+    <button type="button" class="menu-btn" data-aba="clientes">Clientes</button>
+    <button type="button" class="menu-btn" data-aba="pedidos">Pedidos</button>
+    <button type="button" class="menu-btn" data-aba="agenda">Agenda</button>
+    <button type="button" class="menu-btn" data-aba="financeiro">Financeiro</button>
+    <button type="button" class="menu-btn" data-aba="estoque">Estoque</button>
+    <button type="button" class="menu-btn" data-aba="preco">Preço</button>
+    <button type="button" class="menu-btn" data-aba="mensagens">Mensagens</button>
+    <button type="button" class="menu-btn" data-aba="relatorios">Relatórios</button>
+    <button type="button" class="menu-btn" data-aba="guia">Guia</button>
+  </nav>
+</header>
+
+<div class="aviso" role="note">
+  <strong>Ferramenta de organização.</strong> Não emite nota fiscal, não substitui contador e não promete vendas.
+  Seus dados ficam só neste aparelho — faça backup na aba Guia. Para não perder nada, use sempre o mesmo navegador.
+</div>
+
+<main>
+  <section id="aba-hoje" class="aba">
+    <h2 id="hojeTitulo">Hoje</h2>
+    <p class="intro" id="hojeIntro"></p>
+    <div id="setupBox"></div>
+    <div class="cartoes" id="hojeCartoes"></div>
+    <div class="card"><h3>Prioridades de agora</h3><div id="prioridades"></div></div>
+    <div class="card"><h3>Meta do mês</h3><div id="metaBox"></div></div>
+    <div class="card"><h3>Rotina de 10 minutos</h3><div id="rotinaBox"></div></div>
+    <p class="salvo">Salva automaticamente neste aparelho.</p>
+  </section>
+
+  <section id="aba-clientes" class="aba oculto">
+    <h2>Clientes</h2>
+    <p class="intro">Quem chamou, de onde veio, o que já comprou e quando falar de novo. Toque num cliente para ver o histórico.</p>
+    <div class="cartoes" id="clientesCartoes"></div>
+    <div class="card">
+      <h3 id="clienteFormTitulo">Novo cliente</h3>
+      <form id="formCliente" autocomplete="off">
+        <input type="hidden" id="cliId">
+        <div class="grid2">
+          <div><label for="cliNome">Nome *</label><input id="cliNome" required placeholder="Ex.: Maria Silva"></div>
+          <div><label for="cliWhats">WhatsApp (com DDD)</label><input id="cliWhats" inputmode="tel" placeholder="81 99999-9999"></div>
+          <div><label for="cliOrigem">Origem</label><select id="cliOrigem"></select></div>
+          <div><label for="cliStatus">Situação</label><select id="cliStatus"></select></div>
+          <div><label for="cliInteresse">Interesse / o que pediu</label><input id="cliInteresse" placeholder="Ex.: bolo de aniversário 2kg"></div>
+          <div><label for="cliRetorno">Falar de novo em</label><input id="cliRetorno" type="date"></div>
+          <div><label for="cliTags">Etiquetas (separadas por vírgula)</label><input id="cliTags" placeholder="vip, indicação, bairro centro"></div>
+          <div><label for="cliNota">Observação</label><input id="cliNota" placeholder="Preferências, endereço, restrições"></div>
+        </div>
+        <button class="btn primario" type="submit">Salvar cliente</button>
+        <button class="btn oculto" type="button" id="cliCancelar">Cancelar edição</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Buscar e filtrar</h3>
+      <div class="grid2">
+        <div><label for="cliBusca">Buscar</label><input id="cliBusca" type="search" placeholder="Nome, WhatsApp, etiqueta, interesse"></div>
+        <div><label for="cliFiltro">Situação</label><select id="cliFiltro"><option value="">Todas</option></select></div>
+      </div>
+      <div id="clientesLista"></div>
+    </div>
+    <div class="card oculto" id="clienteDetalheCard"><h3>Histórico do cliente</h3><div id="clienteDetalhe"></div></div>
+  </section>
+
+  <section id="aba-pedidos" class="aba oculto">
+    <h2>Orçamentos e pedidos</h2>
+    <p class="intro">Do primeiro contato à entrega, com follow-up na data certa. Orçamento sem resposta em 2 dias pede retorno — o app avisa.</p>
+    <div class="cartoes" id="pedidosCartoes"></div>
+    <div class="card"><h3>Funil</h3><div id="funilBox"></div></div>
+    <div class="card">
+      <h3 id="pedidoFormTitulo">Novo orçamento / pedido</h3>
+      <form id="formPedido" autocomplete="off">
+        <input type="hidden" id="pedId">
+        <div class="grid2">
+          <div><label for="pedCliente">Cliente *</label><select id="pedCliente" required></select></div>
+          <div><label for="pedTitulo">O que é *</label><input id="pedTitulo" required placeholder="Ex.: Manutenção ar-condicionado"></div>
+          <div><label for="pedValor">Valor total (R$) *</label><input id="pedValor" type="number" min="0" step="any" required placeholder="0,00"></div>
+          <div><label for="pedCusto">Custo estimado (R$)</label><input id="pedCusto" type="number" min="0" step="any" placeholder="Materiais, deslocamento"></div>
+          <div><label for="pedSinal">Sinal já recebido (R$)</label><input id="pedSinal" type="number" min="0" step="any" value="0"></div>
+          <div><label for="pedEtapa">Etapa</label><select id="pedEtapa"></select></div>
+          <div><label for="pedPrazo">Prazo / entrega</label><input id="pedPrazo" type="date"></div>
+          <div><label for="pedFollow">Follow-up em</label><input id="pedFollow" type="date"></div>
+          <div><label for="pedItens">Itens / escopo (um por linha)</label><textarea id="pedItens" rows="3" placeholder="1x serviço&#10;2x peça"></textarea></div>
+          <div><label for="pedNota">Observação</label><input id="pedNota" placeholder="Combinado, endereço, forma de pagamento"></div>
+        </div>
+        <button class="btn primario" type="submit">Salvar pedido</button>
+        <button class="btn oculto" type="button" id="pedCancelar">Cancelar edição</button>
+      </form>
+      <p class="nota">Ao aprovar um pedido, o saldo a receber entra sozinho no Financeiro. Ao entregar, ele vira histórico do cliente.</p>
+    </div>
+    <div class="card">
+      <h3>Lista</h3>
+      <div class="grid2">
+        <div><label for="pedBusca">Buscar</label><input id="pedBusca" type="search" placeholder="Cliente, serviço"></div>
+        <div><label for="pedFiltro">Etapa</label><select id="pedFiltro"><option value="">Todas</option></select></div>
+      </div>
+      <div id="pedidosLista"></div>
+    </div>
+  </section>
+
+  <section id="aba-agenda" class="aba oculto">
+    <h2>Agenda</h2>
+    <p class="intro">Entregas e serviços dos próximos 14 dias, mais compromissos avulsos (visita, compra de material, retorno).</p>
+    <div class="card">
+      <h3>Novo compromisso</h3>
+      <form id="formAgenda" autocomplete="off">
+        <div class="grid2">
+          <div><label for="ageTitulo">O quê *</label><input id="ageTitulo" required placeholder="Ex.: Visita orçamento — cliente João"></div>
+          <div><label for="ageData">Data *</label><input id="ageData" type="date" required></div>
+          <div><label for="ageHora">Hora</label><input id="ageHora" type="time"></div>
+          <div><label for="ageNota">Observação</label><input id="ageNota" placeholder="Endereço, levar o quê"></div>
+        </div>
+        <button class="btn primario" type="submit">Agendar</button>
+      </form>
+    </div>
+    <div class="card"><h3>Próximos 14 dias</h3><div id="agendaLista"></div></div>
+  </section>
+
+  <section id="aba-financeiro" class="aba oculto">
+    <h2>Financeiro</h2>
+    <p class="intro">O que entrou, o que saiu, o que vence e quanto sobra. Registre na hora: recebeu, registra; pagou, registra.</p>
+    <div class="cartoes" id="finCartoes"></div>
+    <div class="card"><h3>Este mês</h3><div id="finMes"></div></div>
+    <div class="card">
+      <h3>Novo lançamento</h3>
+      <form id="formFin" autocomplete="off">
+        <div class="grid2">
+          <div><label for="finTipo">Tipo</label><select id="finTipo">
+            <option value="receber">A receber (cliente deve)</option>
+            <option value="recebido">Recebido</option>
+            <option value="pagar">A pagar (conta)</option>
+            <option value="pago">Pago / despesa</option>
+          </select></div>
+          <div><label for="finDesc">Descrição *</label><input id="finDesc" required placeholder="Ex.: Saldo pedido Maria, aluguel"></div>
+          <div><label for="finValor">Valor (R$) *</label><input id="finValor" type="number" min="0" step="any" required></div>
+          <div><label for="finData">Vencimento / data</label><input id="finData" type="date"></div>
+          <div><label for="finCat">Categoria</label><select id="finCat"></select></div>
+          <div><label for="finForma">Forma</label><select id="finForma">
+            <option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Boleto</option><option>Transferência</option><option>Outro</option>
+          </select></div>
+          <div><label for="finRecorrente">Repete todo mês?</label><select id="finRecorrente">
+            <option value="">Não</option><option value="mensal">Sim, mensal</option>
+          </select></div>
+        </div>
+        <button class="btn primario" type="submit">Lançar</button>
+      </form>
+    </div>
+    <div class="card"><h3>Vencendo e vencidos</h3><div id="finVencendo"></div></div>
+    <div class="card">
+      <h3>Lançamentos</h3>
+      <div class="grid2">
+        <div><label for="finBusca">Buscar</label><input id="finBusca" type="search" placeholder="Descrição, categoria"></div>
+        <div><label for="finFiltro">Tipo</label><select id="finFiltro">
+          <option value="">Todos</option><option value="receber">A receber</option>
+          <option value="recebido">Recebido</option><option value="pagar">A pagar</option><option value="pago">Pago</option>
+        </select></div>
+      </div>
+      <div id="finLista"></div>
+    </div>
+  </section>
+
+  <section id="aba-estoque" class="aba oculto">
+    <h2>Produtos, serviços e estoque</h2>
+    <p class="intro">Seu catálogo com custo, preço e margem — e o alerta do que está acabando antes de faltar no pedido.</p>
+    <div class="cartoes" id="estoqueCartoes"></div>
+    <div class="card">
+      <h3 id="itemFormTitulo">Novo item do catálogo</h3>
+      <form id="formItem" autocomplete="off">
+        <input type="hidden" id="itemId">
+        <div class="grid2">
+          <div><label for="itemNome">Nome *</label><input id="itemNome" required placeholder="Ex.: Bolo 1kg, hora de manutenção"></div>
+          <div><label for="itemTipo">Tipo</label><select id="itemTipo"><option value="produto">Produto (tem estoque)</option><option value="servico">Serviço</option><option value="insumo">Insumo / material</option></select></div>
+          <div><label for="itemCusto">Custo (R$)</label><input id="itemCusto" type="number" min="0" step="any"></div>
+          <div><label for="itemPreco">Preço de venda (R$)</label><input id="itemPreco" type="number" min="0" step="any"></div>
+          <div><label for="itemQtd">Estoque atual</label><input id="itemQtd" type="number" step="any" value="0"></div>
+          <div><label for="itemMin">Estoque mínimo (alerta)</label><input id="itemMin" type="number" step="any" value="0"></div>
+          <div><label for="itemUn">Unidade</label><input id="itemUn" placeholder="un, kg, h, pacote"></div>
+        </div>
+        <button class="btn primario" type="submit">Salvar item</button>
+        <button class="btn oculto" type="button" id="itemCancelar">Cancelar edição</button>
+      </form>
+    </div>
+    <div class="card"><h3>Catálogo</h3><input id="itemBusca" type="search" placeholder="Buscar item"><div id="itensLista"></div></div>
+  </section>
+
+  <section id="aba-preco" class="aba oculto">
+    <h2>Calculadora de preço</h2>
+    <p class="intro">Preço sem chute: custo + seu tempo + margem + taxas. E o mínimo abaixo do qual você trabalha de graça.</p>
+    <div class="card">
+      <div class="grid2">
+        <div><label for="prMateriais">Materiais / insumos (R$)</label><input id="prMateriais" type="number" min="0" step="any" value="0"></div>
+        <div><label for="prOutros">Outros custos: deslocamento, embalagem (R$)</label><input id="prOutros" type="number" min="0" step="any" value="0"></div>
+        <div><label for="prHoras">Horas de trabalho</label><input id="prHoras" type="number" min="0" step="any" value="1"></div>
+        <div><label for="prHora">Quanto vale sua hora (R$)</label><input id="prHora" type="number" min="0" step="any" value="30"></div>
+        <div><label for="prMargem">Margem de lucro (%)</label><input id="prMargem" type="number" min="0" step="any" value="30"></div>
+        <div><label for="prTaxa">Taxas: cartão, plataforma, imposto (%)</label><input id="prTaxa" type="number" min="0" step="any" value="0"></div>
+        <div><label for="prDesconto">Desconto que o cliente pediu (%)</label><input id="prDesconto" type="number" min="0" step="any" value="0"></div>
+      </div>
+      <div id="precoResultado"></div>
+    </div>
+    <div class="card">
+      <h3>Meta do mês: quantos pedidos?</h3>
+      <div class="grid2">
+        <div><label for="prMeta">Meta de faturamento (R$/mês)</label><input id="prMeta" type="number" min="0" step="any" value="5000"></div>
+        <div><label for="prTicket">Ticket médio por pedido (R$)</label><input id="prTicket" type="number" min="0" step="any" value="250"></div>
+        <div><label for="prFixos">Custos fixos do mês (R$)</label><input id="prFixos" type="number" min="0" step="any" value="800"></div>
+      </div>
+      <div id="metaResultado"></div>
+    </div>
+  </section>
+
+  <section id="aba-mensagens" class="aba oculto">
+    <h2>Mensagens de WhatsApp</h2>
+    <p class="intro">Textos prontos que se preenchem com o cliente e o pedido escolhidos. Copie ou abra direto no WhatsApp.</p>
+    <div class="card">
+      <div class="grid2">
+        <div><label for="msgCliente">Cliente</label><select id="msgCliente"></select></div>
+        <div><label for="msgPedido">Pedido (opcional)</label><select id="msgPedido"></select></div>
+      </div>
+      <div id="mensagensLista"></div>
+    </div>
+  </section>
+
+  <section id="aba-relatorios" class="aba oculto">
+    <h2>Relatórios</h2>
+    <p class="intro">Os números que mostram se o negócio está andando: conversão, origem dos clientes, ticket e fluxo.</p>
+    <div class="cartoes" id="relCartoes"></div>
+    <div class="card"><h3>Recebido × pago — últimos 6 meses</h3><div id="grafFluxo"></div></div>
+    <div class="card"><h3>De onde vêm os clientes</h3><div id="grafOrigem"></div></div>
+    <div class="card"><h3>Motivos de orçamento perdido</h3><div id="grafPerdas"></div></div>
+    <div class="card"><h3>Top clientes (pedidos entregues)</h3><div id="topClientes"></div></div>
+    <div class="card"><h3>Leitura da semana</h3><div id="leituraSemana"></div></div>
+  </section>
+
+  <section id="aba-guia" class="aba oculto">
+    <h2>Guia e configurações</h2>
+    <p class="intro">Implantação em 7 dias, rotina que mantém o controle e backup dos seus dados.</p>
+    <div class="card">
+      <h3>Seu negócio</h3>
+      <form id="formPerfil" autocomplete="off">
+        <div class="grid2">
+          <div><label for="perNome">Nome do negócio</label><input id="perNome" placeholder="Ex.: Bolos da Maria"></div>
+          <div><label for="perWhats">Seu WhatsApp comercial</label><input id="perWhats" inputmode="tel" placeholder="81 99999-9999"></div>
+          <div><label for="perMeta">Meta de faturamento mensal (R$)</label><input id="perMeta" type="number" min="0" step="any"></div>
+          <div><label for="perHora">Valor da sua hora (R$)</label><input id="perHora" type="number" min="0" step="any"></div>
+          <div><label for="perPix">Chave Pix (para mensagens)</label><input id="perPix" placeholder="Sua chave Pix"></div>
+        </div>
+        <button class="btn primario" type="submit">Salvar configurações</button>
+      </form>
+    </div>
+    <div class="card"><h3>Implantação em 7 dias</h3><div id="implantacaoBox"></div></div>
+    <div class="card"><h3>Regras que fazem funcionar</h3><div id="regrasBox"></div></div>
+    <div class="card">
+      <h3>Backup e exportação</h3>
+      <p class="nota">Exporte o backup toda semana e guarde no seu e-mail ou nuvem. Importar substitui os dados atuais.</p>
+      <div class="acoes">
+        <button class="btn primario" type="button" id="btnBackup">Exportar backup (JSON)</button>
+        <button class="btn" type="button" id="btnImportar">Importar backup</button>
+        <button class="btn" type="button" id="btnCsvClientes">Exportar clientes (CSV)</button>
+        <button class="btn" type="button" id="btnCsvFin">Exportar financeiro (CSV)</button>
+        <button class="btn" type="button" id="btnExemplo">Carregar dados de exemplo</button>
+        <button class="btn perigo" type="button" id="btnLimpar">Apagar todos os dados</button>
+      </div>
+      <input type="file" id="arquivoImport" accept="application/json" class="oculto">
+      <p class="nota" id="backupStatus" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Kit Negócio Organizado</strong> — um produto Ascensão Empreendedora.</p>
+  <p>© 2026 Ascensão Empreendedora. Uso pessoal do comprador. Ferramenta de organização: não emite nota fiscal nem substitui contador.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
