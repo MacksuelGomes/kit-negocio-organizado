@@ -9,7 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-<style id="asc-editorial">:root{--asc-navy:#0a1628;--asc-gold:#c9a45c;--asc-ivory:#f7f3ec}body{background:var(--asc-ivory)!important}h1,h2{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.02em}.asc-hero{margin:0;padding:0;background:var(--asc-navy)}.asc-hero img{display:block;width:100%;height:min(62vh,560px);object-fit:cover;filter:saturate(.88) contrast(1.03)}.asc-hero figcaption{color:#e9dfc9;background:var(--asc-navy);font:500 12px/1.5 system-ui;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:14px 16px}.asc-hero figcaption b{color:var(--asc-gold);font-weight:600}</style></head>
+<style id="asc-editorial">:root{--asc-navy:#0a1628;--asc-gold:#c9a45c;--asc-ivory:#f7f3ec}body{background:var(--asc-ivory)!important}h1,h2{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.02em}.asc-hero{margin:0;padding:0;background:var(--asc-navy)}.asc-hero img{display:block;width:100%;height:min(62vh,560px);object-fit:cover;filter:saturate(.88) contrast(1.03)}.asc-hero figcaption{color:#e9dfc9;background:var(--asc-navy);font:500 12px/1.5 system-ui;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:14px 16px}.asc-hero figcaption b{color:var(--asc-gold);font-weight:600}</style><style data-asc-legal>
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #c9a45c;outline-offset:3px}
+.asc-legal-nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:14px;font-size:.92rem}
+.asc-legal-nav a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.asc-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;background:#0a1628;color:#fff;border:1px solid #c9a45c;border-radius:14px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:400 15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.asc-cookie p{margin:0 0 12px}.asc-cookie a{color:#e8c87a;text-decoration:underline}
+.asc-cookie-actions{display:flex;flex-wrap:wrap;gap:10px}
+.asc-cookie button{cursor:pointer;border-radius:999px;padding:9px 18px;font:600 15px system-ui,sans-serif;border:1px solid #c9a45c}
+.asc-cookie-accept{background:#c9a45c;color:#0a1628}.asc-cookie-reject{background:transparent;color:#fff}
+@media(max-width:560px){.asc-cookie{left:10px;right:10px;bottom:10px}}
+</style>
+</head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -25,7 +36,7 @@
       </nav>
       <a class="btn btn-small btn-gold" href="https://pay.hotmart.com/I108920930O" data-checkout="hotmart">Quero organizar — R$ 47</a>
     </div>
-  </header><figure class="asc-hero"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=80" alt="Imagem editorial Ascensão Empreendedora" loading="eager"><figcaption><b>Ascensão Empreendedora</b> · Curadoria editorial</figcaption></figure>
+  </header><figure class="asc-hero"><img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=80" alt="Imagem editorial — Kit Negócio Organizado — Ascensão Empreendedora" loading="eager"><figcaption><b>Ascensão Empreendedora</b> · Curadoria editorial</figcaption></figure>
 
   <main id="top">
     <!-- HERO -->
@@ -272,8 +283,19 @@
       <p><strong>Ascensão Empreendedora</strong> — Kit Negócio Organizado, um produto Ascensão Empreendedora.</p>
       <p>© 2026 Ascensão Empreendedora. Todos os direitos reservados.</p>
     </div>
-  </footer>
+  <nav class="asc-legal-nav" aria-label="Links legais"><a href="https://macksuelgomes.github.io/vitrine-ascensao/privacidade/">Privacidade</a><a href="https://macksuelgomes.github.io/vitrine-ascensao/termos/">Termos de Uso</a><a href="https://macksuelgomes.github.io/vitrine-ascensao/reembolso/">Reembolso</a></nav>
+</footer>
 
   <script src="script.js" defer></script>
+<div class="asc-cookie" id="asc-cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+<p>Usamos armazenamento local apenas para lembrar a sua escolha neste aviso. Saiba mais na <a href="https://macksuelgomes.github.io/vitrine-ascensao/privacidade/">Política de Privacidade</a>.</p>
+<div class="asc-cookie-actions"><button type="button" class="asc-cookie-accept" id="asc-cookie-accept">Aceitar</button><button type="button" class="asc-cookie-reject" id="asc-cookie-reject">Recusar</button></div>
+</div>
+<script data-asc-legal>
+(function(){var k='ascensao-cookie-consent-v1',b=document.getElementById('asc-cookie-banner');if(!b)return;try{if(!localStorage.getItem(k))b.hidden=false;}catch(e){b.hidden=false;}
+function choose(v){try{localStorage.setItem(k,v);}catch(e){}b.hidden=true;}
+document.getElementById('asc-cookie-accept').addEventListener('click',function(){choose('accepted');});
+document.getElementById('asc-cookie-reject').addEventListener('click',function(){choose('rejected');});})();
+</script>
 </body>
 </html>
